@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # 1. TimescaleDB (PostgreSQL) Servisimiz
+  timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    container_name: financial-timescaledb
+    restart: always
+    environment:
+      POSTGRES_DB: financial_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: erenakkus02
+    ports:
+      - "5433:5432" # Dışarıdan 5433 ile bağlanacağız (lokal Postgres ile çakışmasın)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # 2. Apache Airflow Servisimiz
+  airflow-standalone:
+    image: apache/airflow:2.7.2-python3.11
+    container_name: financial-airflow
+    restart: always
+    user: "${AIRFLOW_UID:-50000}:0"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - timescaledb # Veritabanı açılmadan Airflow başlamasın
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./src:/opt/airflow/src
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      # Docker içindeki ağda servis ismiyle (timescaledb) haberleşirler
+      - DB_HOST=timescaledb
+      - DB_PORT=5432
+      - DB_NAME=financial_db
+      - DB_USER=postgres
+      - DB_PASSWORD=erenakkus02
+      - _PIP_ADDITIONAL_REQUIREMENTS=polars pyarrow psycopg2-binary requests python-dotenv
+      - _PIP_ADDITIONAL_REQUIREMENTS=polars pyarrow psycopg2-binary requests python-dotenv
+    command: standalone
+
+volumes:
+  pgdata:
+    driver: local

@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    container_name: financial-timescaledb
+    restart: always
+    environment:
+      POSTGRES_DB: financial_db
+      POSTGRES_USER: quant_user
+      POSTGRES_PASSWORD: quant_secure_password_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+    driver: local

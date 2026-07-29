@@ -1,0 +1,9 @@
+ticker,headline,true_sentiment,category
+AAPL,Apple reports record-breaking quarterly revenue driven by strong iPhone sales and services growth.,positive,Earnings
+NVDA,"Nvidia launches new AI microchips, exceeding Wall Street revenue forecasts by 25 percent.",positive,Product Launch
+MSFT,Microsoft cloud division Azure secures multi-billion dollar enterprise contract.,positive,Contract
+TSLA,"Tesla recalls 500,000 vehicles due to steering mechanism defect, triggering stock decline.",negative,Recall
+AAPL,Regulators initiate antitrust investigation against Apple app store fees and monopolistic practices.,negative,Regulation
+AMZN,Amazon reports unexpected operating loss as supply chain costs soar sharply.,negative,Earnings
+MSFT,Microsoft schedules annual shareholder meeting for November 15 to vote on routine board positions.,neutral,Corporate Governance
+NVDA,Nvidia CEO to deliver keynote speech at the upcoming tech conference in San Francisco.,neutral,Events
