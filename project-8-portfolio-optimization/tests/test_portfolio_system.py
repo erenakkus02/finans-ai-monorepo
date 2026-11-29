@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
+# pyrefly: ignore [missing-import]
 from app import app
 
 client = TestClient(app)
